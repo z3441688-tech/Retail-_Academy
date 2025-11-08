@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Note Up — نوت بوك أنيق</title>
+
+  <!-- Google font (Cairo) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fbfbfc;
+      --card:#ffffff;
+      --muted:#6b6b7a;
+      --accent1:#f9d5e5;
+      --accent2:#d6c9f5;
+      --accent3:#d8f0ff;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 8px 30px rgba(25,25,40,0.06);
+      --radius:14px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Cairo",system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans Arabic",sans-serif;
+      background: linear-gradient(180deg,#f8fbff,#ffffff 40%);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:20px}
+    header{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.6));
+      border-bottom:1px solid rgba(20,20,40,0.03);
+      box-shadow: 0 4px 12px rgba(10,10,30,0.03);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      max-width:var(--maxw);margin:0 auto;padding:12px 20px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo-badge{
+      width:46px;height:46px;border-radius:10px;
+      background: linear-gradient(135deg,var(--accent2),var(--accent3));
+      display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+    }
+    .logo-badge svg{width:26px;height:26px}
+    .brand h1{margin:0;font-size:20px;letter-spacing:0.6px}
+    nav .links{display:flex;gap:14px;align-items:center}
+    nav .links a, nav .links button.lang-btn{color:#222;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:10px;background:none;border:none;cursor:pointer}
+    nav .links a:hover, nav .links button.lang-btn:hover{background:rgba(0,0,0,0.04)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+    .hero-left h2{font-size:34px;margin:0 0 12px}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .hero-cta{display:inline-flex;gap:10px;align-items:center}
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      color:#1a0b2b;border:none;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(150,80,190,0.12)
+    }
+    .btn-outline{background:transparent;border:1px solid rgba(20,20,40,0.06);padding:10px 14px;border-radius:12px;cursor:pointer}
+
+    .slider-card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:12px}
+    .slider{position:relative;overflow:hidden;border-radius:12px;height:280px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--accent3),#fff)}
+    .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(1.02);transition:all .6s}
+    .slide.active{opacity:1;transform:scale(1)}
+    .slide img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+    .slider-dots{display:flex;gap:8px;justify-content:center;margin-top:6px}
+    .dot{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,0.12);cursor:pointer}
+    .dot.active{background:#333}
+
+    .section-title{display:flex;align-items:baseline;gap:12px}
+    .section-title h3{margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+    .card-prod{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;align-items:stretch}
+    .card-prod img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+    .card-prod h4{margin:0}
+    .card-prod p{margin:0;color:var(--muted);font-size:14px}
+    .card-actions{display:flex;gap:10px;margin-top:auto}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:10px 12px;border-radius:10px;cursor:pointer}
+
+    .modal-backdrop{position:fixed;inset:0;background:rgba(10,10,20,0.45);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+    .modal{width:100%;max-width:520px;background:#fff;border-radius:14px;padding:18px;box-shadow:0 30px 80px rgba(10,10,30,0.25);color:#111}
+    .modal h4{margin:0 0 8px}
+    .form-row{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .form-row input, .form-row textarea, .form-row select{padding:10px;border-radius:10px;border:1px solid #ececec;font-size:15px}
+    .modal .actions{display:flex;gap:10px;margin-top:12px}
+    .modal .actions button{flex:1;padding:10px;border-radius:10px;border:0;cursor:pointer}
+
+    .contact-card{background:linear-gradient(180deg,var(--accent1),var(--accent3));padding:18px;border-radius:14px;color:#1a0b2b;box-shadow:var(--shadow)}
+    .contact-list{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .contact-list a{background:rgba(255,255,255,0.85);padding:8px 12px;border-radius:10px;text-decoration:none;color:#1a0b2b;font-weight:600}
+
+    footer{margin-top:28px;padding:30px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr;gap:16px}
+      .cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:640px){
+      .cards{grid-template-columns:1fr}
+      .nav .links a, .nav .links button.lang-btn{display:none}
+      .wrap{padding:12px}
+      .slider{height:200px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <div class="brand">
+      <div class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 3h11a3 3 0 0 1 3 3v13" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 21V6a3 3 0 0 1 3-3h11" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Note Up</h1>
+        <div style="font-size:12px;color:var(--muted)">لأن ملاحظاتك تستحق دفترًا مميزًا</div>
+      </div>
+    </div>
+
+    <div class="links">
+      <a href="#products" id="navProducts">الأنواع</a>
+      <a href="#contact" id="navContact">تواصل معنا</a>
+      <button class="btn-primary" onclick="openOrderModal()" id="navOrder">اطلب الآن</button>
+      <button class="lang-btn" id="langBtn">English</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:22px;">
+
+  <section class="hero">
+    <div class="hero-left">
+      <h2 id="heroTitle">دفاتر ومفكرات بتصاميم أنيقة — Note Up</h2>
+      <p id="heroText">اختاري غلاف يناسبك: خشب، سلك، أو كلاسيك. جودة عالية وتصميم يعطي ملفك لمسة خاصة.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})" id="btnShop">تسوقي الأن</button>
+        <button class="btn-outline" onclick="openOrderModal()" id="btnOrder">اطلب سفارشي</button>
+      </div>
+    </div>
+
+    <div class="slider-card" aria-hidden="false">
+      <div class="slider" id="slider">
+        <div class="slide active" data-i="0">
+          <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=1400&q=80&auto=format&fit=crop" alt="دفتر خشب">
+        </div>
+        <div class="slide" data-i="1">
+          <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=1400&q=80&auto=format&fit=crop" alt="دفتر سلك">
+        </div>
+        <div class="slide" data-i="2">
+          <img src="https://images.unsplash.com/photo-1553729784-e91953dec042?w=1400&q=80&auto=format&fit=crop" alt="دفتر كلاسيك">
+        </div>
+      </div>
+      <div class="slider-dots" id="dots"></div>
+    </div>
+  </section>
+
+  <section id="products" style="margin-top:18px">
+    <div class="section-title">
+      <h3 id="productsTitle">الأنواع المتاحة</h3>
+      <div style="margin-left:auto;color:var(--muted)" id="productsSub">اختاري الآن</div>
+    </div>
+
+    <div class="cards" style="margin-top:12px">
+      <article class="card-prod" data-name="نوت بوك خشب">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=900&q=60&auto=format&fit=crop" alt="نوت بوك خشب">
+        <h4 id="prod1Title">نوت بوك خشب</h4>
+        <p id="prod1Text">غلاف خشبي أنيق، مناسب كهدية ويعطي شكل احترافي للملاحظات.</p>
+        <div class="card-actions">
+          <button class="btn-primary" onclick="openOrderModal('نوت بوك خشب')" id="btnProd1">اطلب الآن</button>
+          <button class="btn-ghost" onclick="viewDetails(this)">عرض</button>
+        </div>
+      </article>
+
+      <article class="card-prod" data-name="كشكول سلك">
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=900&q=60&auto=format&fit=crop" alt="كشكول سلك">
+        <h4 id="prod2Title">كشكول سلك</h4>
+        <p id="prod2Text">سلك قوي لتسهيل فتح الصفحات والكتابة بحرية أثناء الاستخدام.</p>
+        <div class="card-actions">
+          <button class="btn-primary" onclick="openOrderModal('كشكول سلك')" id="btnProd2">اطلب الآن</button>
+          <button class="btn-ghost" onclick="viewDetails(this)">عرض</button>
+        </div>
+      </article>
+
+      <article class="card-prod" data-name="كشكول عادي">
+        <img src="https://images.unsplash.com/photo-1553729784-e91953dec042?w=900&q=60&auto=format&fit=crop" alt="كشكول عادي">
+        <h4 id="prod3Title">كشكول عادي</h4>
+        <p id="prod3Text">تصميم كلاسيكي وبسيط للدفاتر اليومية والمدرسية.</p>
+        <div class="card-actions">
+          <button class="btn-primary" onclick="openOrderModal('كشكول عادي')" id="btnProd3">اطلب الآن</button>
+          <button class="btn-ghost" onclick="viewDetails(this)">عرض</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" style="margin-top:26px;display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start">
+    <div>
+      <h3 id="contactTitle">تواصلِ معنا</h3>
+      <p id="contactText" style="color:var(--muted)">للطلبات أو الاستفسارات ابعثي رسالة وسنرد عليك قريبًا.</p>
+      <div style="margin-top:12px">
+        <form id="contactForm" onsubmit="event.preventDefault(); alert(currentLang==='ar'?'شكرًا! تم إرسال رسالتك.':'Thank you! Your message was sent.'); this.reset();">
+          <div style="display:flex;gap:8px;margin-bottom:8px">
+            <input name="name" required placeholder="الاسم الكامل" style="flex:1;padding:10px;border-radius:10px;border:1px solid #eee">
+            <input name="phone" required placeholder="رقم الهاتف" style="flex:1;padding:10px;border-radius:10px;border:1px solid #eee">
+          </div>
+          <textarea name="msg" rows="5" required placeholder="رسالتك..." style="width:100%;padding:10px;border-radius:10px;border:1px solid #eee"></textarea>
+          <div style="margin-top:8px"><button type="submit" class="btn-primary" id="btnContactSend">أرسل رسالة</button></div>
+        </form>
+      </div>
+    </div>
+
+    <aside>
+      <div class="contact-card">
+        <strong id="contactFast">طرق التواصل السريعة</strong>
+        <div class="contact-list">
+          <a href="https://wa.me/01234567890" target="_blank">واتساب</a>
+          <a href="https://instagram.com/" target="_blank">انستجرام</a>
+          <a href="mailto:info@noteup.example" target="_blank">إيميل</a>
+        </div>
+        <p style="margin-top:12px;color:#123" id="contactHours">ساعات العمل: من 9 صباحًا - 8 مساءً</p>
+      </div>
+    </aside>
+  </section>
+
+  <footer>
+    <div style="max-width:var(--maxw);margin:0 auto" id="footerText">© 2025 جميع الحقوق محفوظة — Note Up</div>
+  </footer>
+</main>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-hidden="true">
+  <div class="modal" role="document" aria-labelledby="orderTitle">
+    <button style="float:left;background:#f2f2f2;border:0;padding:6px 10px;border-radius:8px;cursor:pointer" onclick="closeModal()">✕</button>
+    <h4 id="orderTitle">نموذج الطلب</h4>
+    <div style="color:var(--muted);font-size:14px" id="selectedProduct">المنتج: —</div>
+
+    <form id="orderForm" onsubmit="handleOrder(event)">
+      <div class="form-row">
+        <input id="prodInput" name="product" readonly />
+        <input name="name" placeholder="الاسم الكامل" required />
+        <input name="phone" placeholder="رقم الهاتف" required />
+        <textarea name="address" rows="3" placeholder="العنوان والتفاصيل" required></textarea>
+        <select name="quantity" style="padding:10px;border-radius:10px;border:1px solid #eee">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="button" style="background:#eee;color:#111" onclick="closeModal()">إلغاء</button>
+        <button type="submit" style="background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#1a0b2b">إرسال الطلب</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Slider
+  (function(){
+    const slides = document.querySelectorAll('.slide');
+    const dotsWrap = document.getElementById('dots');
+    let i = 0;
+    slides.forEach((s,idx)=> {
+      const d = document.createElement('div');
+      d.className = 'dot' + (idx===0?' active':'');
+      d.dataset.i=idx;
+      d.addEventListener('click', ()=> go(idx));
+      dotsWrap.appendChild(d);
+    });
+    function go(next){
+      slides[i].classList.remove('active');
+      dotsWrap.children[i].classList.remove('active');
+      i = next;
+      slides[i].classList.add('active');
+      dotsWrap.children[i].classList.add('active');
+    }
+    function auto(){
+      go((i+1) % slides.length);
+    }
+    let interval = setInterval(auto,4200);
+    document.getElementById('slider').addEventListener('mouseenter', ()=> clearInterval(interval));
+    document.getElementById('slider').addEventListener('mouseleave', ()=> interval = setInterval(auto,4200));
+  })();
+
+  // Modal
+  const modal = document.getElementById('modal');
+  const prodInput = document.getElementById('prodInput');
+  const selectedProduct = document.getElementById('selectedProduct');
+
+  function openOrderModal(product){
+    const name = product || 'عام (أختيارك)';
+    prodInput.value = name;
+    selectedProduct.textContent = (currentLang==='ar'?'المنتج: ':'Product: ') + name;
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  window.openOrderModal = openOrderModal;
+
+  function viewDetails(btn){
+    const card = btn.closest('.card-prod');
+    const name = card?.dataset?.name || (currentLang==='ar'?'المنتج':'Product');
+    alert(name + '\n\n' + (currentLang==='ar'?'معلومات إضافية عن المنتج متاحة لاحقاً.':'Additional product info available soon.'));
+  }
+
+  function handleOrder(e){
+    e.preventDefault();
+    const f = e.target;
+    const data = Object.fromEntries(new FormData(f).entries());
+    alert((currentLang==='ar'?'تم إرسال طلبك!\n':'Your order has been sent!\n') + (currentLang==='ar'?'المنتج: ':'Product: ') + data.product + '\n' + (currentLang==='ar'?'الاسم: ':'Name: ') + data.name);
+    f.reset();
+    closeModal();
+  }
+
+  document.addEventListener('keydown', (ev)=>{
+    if(ev.key === 'Escape' && modal.style.display==='flex') closeModal();
+  });
+
+  // Language toggle
+  let currentLang = 'ar';
+  const langBtn = document.getElementById('langBtn');
+  langBtn.addEventListener('click', ()=>{
+    if(currentLang==='ar'){
+      currentLang='en';
+      document.documentElement.lang='en';
+      document.documentElement.dir='ltr';
+      // Change text
+      document.getElementById('heroTitle').textContent = 'Elegant Notebooks & Diaries — Note Up';
+      document.getElementById('heroText').textContent = 'Choose a cover you like: Wooden, Wire, or Classic. High quality with a unique touch.';
+      document.getElementById('btnShop').textContent = 'Shop Now';
+      document.getElementById('btnOrder').textContent = 'Order';
+      document.getElementById('navProducts').textContent='Products';
+      document.getElementById('navContact').textContent='Contact Us';
+      document.getElementById('navOrder').textContent='Order Now';
+      langBtn.textContent='عربي';
+
+      document.getElementById('productsTitle').textContent='Available Products';
+      document.getElementById('productsSub').textContent='Choose Now';
+      document.getElementById('prod1Title').textContent='Wood Notebook';
+      document.getElementById('prod1Text').textContent='Elegant wooden cover, perfect as gift and professional look.';
+      document.getElementById('prod2Title').textContent='Wire Notebook';
+      document.getElementById('prod2Text').textContent='Strong wire to easily open pages and write freely.';
+      document.getElementById('prod3Title').textContent='Classic Notebook';
+      document.getElementById('prod3Text').textContent='Classic and simple design for daily and school notes.';
+
+      document.getElementById('contactTitle').textContent='Contact Us';
+      document.getElementById('contactText').textContent='For orders or inquiries, send a message and we will reply soon.';
+      document.getElementById('btnContactSend').textContent='Send Message';
+      document.getElementById('contactFast').textContent='Quick Contact';
+      document.getElementById('contactHours').textContent='Working hours: 9AM - 8PM';
+      document.getElementById('footerText').textContent='© 2025 All rights reserved — Note Up';
+
+      selectedProduct.textContent = 'Product: —';
+    }else{
+      currentLang='ar';
+      document.documentElement.lang='ar';
+      document.documentElement.dir='rtl';
+      // revert text
+      document.getElementById('heroTitle').textContent = 'دفاتر ومفكرات بتصاميم أنيقة — Note Up';
+      document.getElementById('heroText').textContent = 'اختاري غلاف يناسبك: خشب، سلك، أو كلاسيك. جودة عالية وتصميم يعطي ملفك لمسة خاصة.';
+      document.getElementById('btnShop').textContent = 'تسوقي الأن';
+      document.getElementById('btnOrder').textContent = 'اطلب سفارشي';
+      document.getElementById('navProducts').textContent='الأنواع';
+      document.getElementById('navContact').textContent='تواصل معنا';
+      document.getElementById('navOrder').textContent='اطلب الآن';
+      langBtn.textContent='English';
+
+      document.getElementById('productsTitle').textContent='الأنواع المتاحة';
+      document.getElementById('productsSub').textContent='اختاري الآن';
+      document.getElementById('prod1Title').textContent='نوت بوك خشب';
+      document.getElementById('prod1Text').textContent='غلاف خشبي أنيق، مناسب كهدية ويعطي شكل احترافي للملاحظات.';
+      document.getElementById('prod2Title').textContent='كشكول سلك';
+      document.getElementById('prod2Text').textContent='سلك قوي لتسهيل فتح الصفحات والكتابة بحرية أثناء الاستخدام.';
+      document.getElementById('prod3Title').textContent='كشكول عادي';
+      document.getElementById('prod3Text').textContent='تصميم كلاسيكي وبسيط للدفاتر اليومية والمدرسية.';
+
+      document.getElementById('contactTitle').textContent='تواصلِ معنا';
+      document.getElementById('contactText').textContent='للطلبات أو الاستفسارات ابعثي رسالة وسنرد عليك قريبًا.';
+      document.getElementById('btnContactSend').textContent='أرسل رسالة';
+      document.getElementById('contactFast').textContent='طرق التواصل السريعة';
+      document.getElementById('contactHours').textContent='ساعات العمل: من 9 صباحًا - 8 مساءً';
+      document.getElementById('footerText').textContent='© 2025 جميع الحقوق محفوظة — Note Up';
+
+      selectedProduct.textContent = 'المنتج: —';
+    }
+  });
+</script>
+
+</body>
+</html>
